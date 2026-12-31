@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" fill="none" role="img" aria-label="OBSIDIAN X Monochrome Logo">
+  <g transform="translate(26,16)">
+    <polygon points="16,14 42,14 61.5,42 47,62" fill="#FFFFFF"/>
+    <polygon points="66.5,86 81,66 112,114 86,114" fill="#FFFFFF"/>
+    <polygon points="86,14 112,14 42,114 16,114" fill="#FFFFFF"/>
+    <polygon points="64,53 71,64 64,75 57,64" fill="#050609"/>
+  </g>
+  <text x="174" y="96" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="60" font-weight="700" letter-spacing="8" fill="#FFFFFF">OBSIDIAN</text>
+  <text x="536" y="96" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="60" font-weight="700" letter-spacing="4" fill="#FFFFFF">X</text>
+  <text x="176" y="122" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="5" fill="#FFFFFF" fill-opacity="0.72">BY ANSH APPS</text>
+</svg>

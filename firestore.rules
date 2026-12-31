@@ -1,0 +1,270 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isCampusAdmin() {
+      return isVerified() && request.auth.token.email == 'ansh231187@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOptString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation Blueprint: UserProfile
+    function isValidUserProfile(data, expectedUid) {
+      return data.keys().hasAll(['uid', 'fullName', 'username', 'email', 'netbankId', 'pinEnabled', 'biometricEnabled', 'privacyDiscoverable', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'fullName', 'username', 'email', 'netbankId', 'photoUrl', 'pinEnabled', 'biometricEnabled', 'privacyDiscoverable', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == expectedUid && isValidId(data.uid)
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 80
+        && data.username is string && data.username.size() >= 2 && data.username.size() <= 32 && data.username.matches('^[a-zA-Z0-9_.\\-]+$')
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.netbankId is string && data.netbankId.size() >= 4 && data.netbankId.size() <= 32 && data.netbankId.matches('^[A-Z0-9\\-]+$')
+        && (!('photoUrl' in data) || isOptString(data.photoUrl, 500))
+        && data.pinEnabled is bool
+        && data.biometricEnabled is bool
+        && data.privacyDiscoverable is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: SavedContactCard
+    function isValidContact(data, expectedOwner) {
+      return data.keys().hasAll(['id', 'ownerId', 'fullName', 'favorite', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'fullName', 'designation', 'company', 'skills', 'email', 'phone', 'portfolioUrl', 'linkedinUrl', 'netbankId', 'favorite', 'createdAt', 'updatedAt'])
+        && data.id is string && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == expectedOwner
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 80
+        && (!('designation' in data) || isOptString(data.designation, 80))
+        && (!('company' in data) || isOptString(data.company, 80))
+        && (!('skills' in data) || isOptString(data.skills, 240))
+        && (!('email' in data) || isOptString(data.email, 160))
+        && (!('phone' in data) || isOptString(data.phone, 32))
+        && (!('portfolioUrl' in data) || isOptString(data.portfolioUrl, 240))
+        && (!('linkedinUrl' in data) || isOptString(data.linkedinUrl, 240))
+        && (!('netbankId' in data) || isOptString(data.netbankId, 32))
+        && data.favorite is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: TrustedSession
+    function isValidSession(data, expectedOwner) {
+      return data.keys().hasAll(['id', 'ownerId', 'deviceName', 'platform', 'trusted', 'lastActiveAt', 'createdAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'deviceName', 'platform', 'trusted', 'lastActiveAt', 'createdAt'])
+        && data.id is string && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == expectedOwner
+        && data.deviceName is string && data.deviceName.size() >= 1 && data.deviceName.size() <= 80
+        && data.platform is string && data.platform.size() >= 1 && data.platform.size() <= 40
+        && data.trusted is bool
+        && data.lastActiveAt is timestamp
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: GameStatRecord
+    function isValidGameStat(data, expectedOwner, expectedGameId) {
+      return data.keys().hasAll(['gameId', 'ownerId', 'wins', 'losses', 'draws', 'bestScore', 'matchesPlayed', 'updatedAt'])
+        && data.keys().hasOnly(['gameId', 'ownerId', 'wins', 'losses', 'draws', 'bestScore', 'matchesPlayed', 'updatedAt'])
+        && data.gameId is string && data.gameId == expectedGameId
+        && data.gameId in ['chess', 'tictactoe', 'armwrestling', 'taprace', 'shootingduel', 'whackamole']
+        && data.ownerId is string && data.ownerId == expectedOwner
+        && data.wins is number && data.wins >= 0 && data.wins <= 1000000
+        && data.losses is number && data.losses >= 0 && data.losses <= 1000000
+        && data.draws is number && data.draws >= 0 && data.draws <= 1000000
+        && data.bestScore is number && data.bestScore >= 0 && data.bestScore <= 1000000
+        && data.matchesPlayed is number && data.matchesPlayed >= 0 && data.matchesPlayed <= 3000000
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: SharedBusinessCard
+    function isValidSharedCard(data, expectedCardId) {
+      return data.keys().hasAll(['ownerId', 'netbankId', 'fullName', 'template', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'netbankId', 'fullName', 'designation', 'company', 'skills', 'email', 'phone', 'portfolioUrl', 'linkedinUrl', 'template', 'accentColor', 'updatedAt'])
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.netbankId is string && data.netbankId == expectedCardId && data.netbankId.size() >= 4 && data.netbankId.size() <= 32 && data.netbankId.matches('^[A-Z0-9\\-]+$')
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 80
+        && (!('designation' in data) || isOptString(data.designation, 80))
+        && (!('company' in data) || isOptString(data.company, 80))
+        && (!('skills' in data) || isOptString(data.skills, 240))
+        && (!('email' in data) || isOptString(data.email, 160))
+        && (!('phone' in data) || isOptString(data.phone, 32))
+        && (!('portfolioUrl' in data) || isOptString(data.portfolioUrl, 240))
+        && (!('linkedinUrl' in data) || isOptString(data.linkedinUrl, 240))
+        && data.template in ['obsidian', 'slate', 'crimson', 'emerald']
+        && (!('accentColor' in data) || isOptString(data.accentColor, 16))
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: CampusBuildingName (public non-PII NIU map data)
+    function isValidCampusBuildingName(data, expectedOsmId) {
+      return data.keys().hasAll(['osmId', 'name', 'publicVisible', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['osmId', 'name', 'floorCount', 'publicVisible', 'updatedBy', 'updatedAt'])
+        && data.osmId is string && data.osmId == expectedOsmId && data.osmId.size() >= 1 && data.osmId.size() <= 24 && data.osmId.matches('^[0-9]+$')
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && (!('floorCount' in data) || (data.floorCount is number && data.floorCount >= 1 && data.floorCount <= 20))
+        && data.publicVisible is bool && data.publicVisible == true
+        && data.updatedBy is string && data.updatedBy == request.auth.uid && isValidId(data.updatedBy)
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: CampusNamesLock (global finalization flag)
+    function isValidCampusNamesLock(data, expectedConfigId) {
+      return data.keys().hasAll(['configId', 'locked', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['configId', 'locked', 'updatedBy', 'updatedAt'])
+        && data.configId is string && data.configId == expectedConfigId && data.configId == 'namesLock'
+        && data.locked is bool
+        && data.updatedBy is string && data.updatedBy == request.auth.uid && isValidId(data.updatedBy)
+        && data.updatedAt is timestamp;
+    }
+
+    // /users/{userId} — Owner-only PII profile (NO list scraping)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'username', 'photoUrl', 'pinEnabled', 'biometricEnabled', 'privacyDiscoverable', 'updatedAt']);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Master Gate Subcollection: Saved Business Card Contacts
+      match /contacts/{contactId} {
+        allow get: if isValidId(userId) && isValidId(contactId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(contactId) && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidContact(incoming(), userId)
+          && incoming().id == contactId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(contactId) && isOwner(userId)
+          && isValidContact(incoming(), userId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'designation', 'company', 'skills', 'email', 'phone', 'portfolioUrl', 'linkedinUrl', 'netbankId', 'favorite', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(contactId) && isOwner(userId);
+      }
+
+      // Master Gate Subcollection: Trusted Devices & Sessions
+      match /sessions/{sessionId} {
+        allow get: if isValidId(userId) && isValidId(sessionId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(sessionId) && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidSession(incoming(), userId)
+          && incoming().id == sessionId
+          && incoming().createdAt == request.time
+          && incoming().lastActiveAt == request.time;
+        allow update: if isValidId(userId) && isValidId(sessionId) && isOwner(userId)
+          && isValidSession(incoming(), userId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().lastActiveAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['deviceName', 'platform', 'trusted', 'lastActiveAt']);
+        allow delete: if isValidId(userId) && isValidId(sessionId) && isOwner(userId);
+      }
+
+      // Master Gate Subcollection: NOVA Arcade Game Stats
+      match /gameStats/{gameId} {
+        allow get: if isValidId(userId) && isValidId(gameId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(gameId) && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidGameStat(incoming(), userId, gameId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(gameId) && isOwner(userId)
+          && isValidGameStat(incoming(), userId, gameId)
+          && incoming().gameId == existing().gameId
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['wins', 'losses', 'draws', 'bestScore', 'matchesPlayed', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(gameId) && isOwner(userId);
+      }
+    }
+
+    // Opt-in shareable business card lookup (single-doc get only, no list scraping)
+    match /businessCards/{cardId} {
+      allow get: if isValidId(cardId) && isVerified();
+      allow list: if false;
+      allow create: if isValidId(cardId) && isVerified()
+        && isValidSharedCard(incoming(), cardId)
+        && incoming().ownerId == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(cardId) && isVerified()
+        && isValidSharedCard(incoming(), cardId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().netbankId == existing().netbankId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'designation', 'company', 'skills', 'email', 'phone', 'portfolioUrl', 'linkedinUrl', 'template', 'accentColor', 'updatedAt']);
+      allow delete: if isValidId(cardId) && isVerified() && existing().ownerId == request.auth.uid;
+    }
+
+    // Public non-PII NIU campus building names — readable by all devices, writable ONLY by verified campus admin
+    match /campusBuildings/{osmId} {
+      allow get: if isValidId(osmId);
+      allow list: if resource.data.publicVisible == true;
+      allow create: if isValidId(osmId) && isCampusAdmin()
+        && isValidCampusBuildingName(incoming(), osmId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(osmId) && isCampusAdmin()
+        && isValidCampusBuildingName(incoming(), osmId)
+        && incoming().osmId == existing().osmId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'floorCount', 'publicVisible', 'updatedBy', 'updatedAt']);
+      allow delete: if isValidId(osmId) && isCampusAdmin();
+    }
+
+    // Global NIU campus names lock flag — readable by all devices, writable ONLY by verified campus admin
+    match /campusConfig/{configId} {
+      allow get: if isValidId(configId) && configId == 'namesLock';
+      allow list: if false;
+      allow create: if isValidId(configId) && configId == 'namesLock' && isCampusAdmin()
+        && isValidCampusNamesLock(incoming(), configId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(configId) && configId == 'namesLock' && isCampusAdmin()
+        && isValidCampusNamesLock(incoming(), configId)
+        && incoming().configId == existing().configId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['locked', 'updatedBy', 'updatedAt']);
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #050609;
+    color: #d3d8e1;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    width: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark {
+    background-color: #050609;
+    color: #d3d8e1;
+  }
+
+  body, #root {
+    background-color: #050609;
+    color: #d3d8e1;
+    width: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  :root,
+  html.dark {
+    --ox-bg: #050609;
+    --ox-bg-2: #090b10;
+    --ox-card: #11151f;
+    --ox-card-elevated: #171d2a;
+    --ox-crimson: #ff174f;
+    --ox-crimson-dark: #c60035;
+    --ox-cyan: #32d9ff;
+    --ox-silver: #d3d8e1;
+    --ox-muted: #969eaf;
+    --nb-bg: var(--ox-bg);
+    --nb-bg-2: var(--ox-bg-2);
+    --nb-card: var(--ox-card);
+    --nb-accent: var(--ox-crimson);
+    --nb-cyan: var(--ox-cyan);
+    --nb-silver: var(--ox-silver);
+    --nb-muted: var(--ox-muted);
+  }
+
+  .ox-glass-panel {
+    background: linear-gradient(160deg, rgba(13, 17, 26, 0.94) 0%, rgba(7, 9, 14, 0.96) 100%);
+    border: 1px solid rgba(211, 216, 225, 0.14);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  html[data-preset="cyber-cyan"] {
+    --ox-crimson: #32d9ff;
+    --ox-crimson-dark: #0284c7;
+    --nb-accent: #32d9ff;
+  }
+
+  html[data-preset="phantom-violet"] {
+    --ox-crimson: #a855f7;
+    --ox-crimson-dark: #7e22ce;
+    --nb-accent: #a855f7;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth compositor-only splash reveal animations (fixed immediate Phase 1 visibility) */
+@keyframes ox-phase-enter {
+  0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes nb-lid-top {
+  0% { transform: translateY(0%); }
+  100% { transform: translateY(-102%); }
+}
+
+@keyframes nb-lid-bottom {
+  0% { transform: translateY(0%); }
+  100% { transform: translateY(102%); }
+}
+
+@keyframes nb-eye-reveal {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes nb-radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nova-ring-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nova-ring-spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes nova-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes nova-wave {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.ox-animate-enter {
+  animation: ox-phase-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nb-animate-brand {
+  animation: ox-phase-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nb-animate-presents {
+  animation: ox-phase-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.nb-animate-lid-top {
+  animation: nb-lid-top 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nb-animate-lid-bottom {
+  animation: nb-lid-bottom 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nb-animate-eye {
+  animation: nb-eye-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nb-radar-sweep {
+  animation: nb-radar-sweep 4.5s linear infinite;
+}
+
+.nova-ring-slow {
+  animation: nova-ring-spin 12s linear infinite;
+}
+
+.nova-ring-rev {
+  animation: nova-ring-spin-rev 8s linear infinite;
+}
+
+.nova-orb-pulse {
+  animation: nova-pulse 2.4s ease-in-out infinite;
+}
+
+.nova-bar {
+  animation: nova-wave 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-animate-enter,
+  .nb-animate-lid-top,
+  .nb-animate-lid-bottom,
+  .nb-animate-eye,
+  .nb-animate-brand,
+  .nb-animate-presents,
+  .nb-radar-sweep,
+  .nova-ring-slow,
+  .nova-ring-rev,
+  .nova-orb-pulse,
+  .nova-bar {
+    animation: none !important;
+  }
+}
+
+/* Safe-area utilities for notched & edge-to-edge full-screen phones */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.min-h-dvh-screen {
+  min-height: 100dvh;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 23, 79, 0.32);
+  border-radius: 9999px;
+}

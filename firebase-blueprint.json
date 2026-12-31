@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private owner-only NETBANK X user account record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_.\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "netbankId": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "pinEnabled": { "type": "boolean" },
+        "biometricEnabled": { "type": "boolean" },
+        "privacyDiscoverable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "username", "email", "netbankId", "pinEnabled", "biometricEnabled", "privacyDiscoverable", "createdAt", "updatedAt"]
+    },
+    "SavedContactCard": {
+      "title": "SavedContactCard",
+      "description": "A received and saved NETBANK digital business card contact owned by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "designation": { "type": "string", "maxLength": 80 },
+        "company": { "type": "string", "maxLength": 80 },
+        "skills": { "type": "string", "maxLength": 240 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "portfolioUrl": { "type": "string", "maxLength": 240 },
+        "linkedinUrl": { "type": "string", "maxLength": 240 },
+        "netbankId": { "type": "string", "maxLength": 32 },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "fullName", "favorite", "createdAt", "updatedAt"]
+    },
+    "TrustedSession": {
+      "title": "TrustedSession",
+      "description": "Trusted device or active login session record for an account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deviceName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "platform": { "type": "string", "maxLength": 40 },
+        "trusted": { "type": "boolean" },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "deviceName", "platform", "trusted", "lastActiveAt", "createdAt"]
+    },
+    "GameStatRecord": {
+      "title": "GameStatRecord",
+      "description": "Per-game real statistics recorded for the account owner.",
+      "type": "object",
+      "properties": {
+        "gameId": { "type": "string", "enum": ["chess", "tictactoe", "armwrestling", "taprace", "shootingduel", "whackamole"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "wins": { "type": "number" },
+        "losses": { "type": "number" },
+        "draws": { "type": "number" },
+        "bestScore": { "type": "number" },
+        "matchesPlayed": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gameId", "ownerId", "wins", "losses", "draws", "bestScore", "matchesPlayed", "updatedAt"]
+    },
+    "SharedBusinessCard": {
+      "title": "SharedBusinessCard",
+      "description": "Opt-in shareable business card projection keyed by NetBank ID without exposing hidden fields.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "netbankId": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "designation": { "type": "string", "maxLength": 80 },
+        "company": { "type": "string", "maxLength": 80 },
+        "skills": { "type": "string", "maxLength": 240 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "portfolioUrl": { "type": "string", "maxLength": 240 },
+        "linkedinUrl": { "type": "string", "maxLength": 240 },
+        "template": { "type": "string", "enum": ["obsidian", "slate", "crimson", "emerald"] },
+        "accentColor": { "type": "string", "maxLength": 16 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "netbankId", "fullName", "template", "updatedAt"]
+    },
+    "CampusBuildingName": {
+      "title": "CampusBuildingName",
+      "description": "Public non-PII verified NIU building footprint name and floor count managed exclusively by the campus admin.",
+      "type": "object",
+      "properties": {
+        "osmId": { "type": "string", "minLength": 1, "maxLength": 24, "pattern": "^[0-9]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "floorCount": { "type": "number" },
+        "publicVisible": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["osmId", "name", "publicVisible", "updatedBy", "updatedAt"]
+    },
+    "CampusNamesLock": {
+      "title": "CampusNamesLock",
+      "description": "Global read-only finalization flag for NIU campus building names managed exclusively by the campus admin.",
+      "type": "object",
+      "properties": {
+        "configId": { "type": "string", "enum": ["namesLock"] },
+        "locked": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["configId", "locked", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user account profile document containing PII."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/SavedContactCard" },
+      "description": "Owner-only saved exchanged business cards."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TrustedSession" },
+      "description": "Owner-only trusted devices and active sessions."
+    },
+    "/users/{userId}/gameStats/{gameId}": {
+      "schema": { "$ref": "#/entities/GameStatRecord" },
+      "description": "Owner-only NOVA Arcade statistics per game."
+    },
+    "/businessCards/{cardId}": {
+      "schema": { "$ref": "#/entities/SharedBusinessCard" },
+      "description": "Opt-in shareable business card keyed by NetBank ID (single-doc get only, no list scraping)."
+    },
+    "/campusBuildings/{osmId}": {
+      "schema": { "$ref": "#/entities/CampusBuildingName" },
+      "description": "Public read-only NIU building footprint names; writes strictly restricted to verified campus admin."
+    },
+    "/campusConfig/{configId}": {
+      "schema": { "$ref": "#/entities/CampusNamesLock" },
+      "description": "Global NIU campus names lock configuration doc (namesLock); writes strictly restricted to verified campus admin."
+    }
+  }
+}

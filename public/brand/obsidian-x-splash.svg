@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="OBSIDIAN X Splash Logo">
+  <defs>
+    <radialGradient id="ox-sp-bg" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#151923"/>
+      <stop offset="55%" stop-color="#090A0E"/>
+      <stop offset="100%" stop-color="#050609"/>
+    </radialGradient>
+    <linearGradient id="ox-sp-hi" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#D3D8E1"/>
+      <stop offset="100%" stop-color="#768094"/>
+    </linearGradient>
+    <linearGradient id="ox-sp-lo" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#969EAF"/>
+      <stop offset="55%" stop-color="#4A5263"/>
+      <stop offset="100%" stop-color="#1E2430"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#ox-sp-bg)"/>
+  <g transform="translate(304,58) scale(1.5)">
+    <polygon points="16,14 29,14 55,51 47,62" fill="url(#ox-sp-hi)"/>
+    <polygon points="29,14 42,14 61.5,42 55,51" fill="url(#ox-sp-lo)"/>
+    <polygon points="16,14 21,14 50,56 47,62" fill="#FF174F"/>
+    <polygon points="66.5,86 73,77 99,114 86,114" fill="url(#ox-sp-hi)"/>
+    <polygon points="73,77 81,66 112,114 99,114" fill="url(#ox-sp-lo)"/>
+    <polygon points="78,70 81,66 112,114 107,114" fill="#FF174F"/>
+    <polygon points="86,14 96.5,14 26.5,114 16,114" fill="url(#ox-sp-hi)"/>
+    <polygon points="101.5,14 112,14 42,114 31.5,114" fill="url(#ox-sp-lo)"/>
+    <polygon points="96,14 102,14 32,114 26,114" fill="#FF174F"/>
+    <polygon points="64,53 71,64 64,75 57,64" fill="#050609"/>
+    <polygon points="64,56.5 68.5,64 64,71.5 59.5,64" fill="#FF174F"/>
+  </g>
+  <text x="366" y="334" text-anchor="middle" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="72" font-weight="700" letter-spacing="12" fill="#D3D8E1">OBSIDIAN</text>
+  <text x="622" y="334" text-anchor="middle" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="72" font-weight="700" fill="#FF174F">X</text>
+  <text x="400" y="378" text-anchor="middle" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="5" fill="#969EAF">BEYOND CONNECTIVITY. BEYOND LIMITS.</text>
+  <text x="400" y="422" text-anchor="middle" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="6" fill="#D3D8E1">ANSH APPS</text>
+  <text x="400" y="448" text-anchor="middle" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="4.5" fill="#FF174F">POWERED BY NOVA INTELLIGENCE</text>
+</svg>

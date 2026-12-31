@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="OBSIDIAN X Main Brand Logo">
+  <defs>
+    <linearGradient id="ox-m-silver-hi" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#D3D8E1"/>
+      <stop offset="100%" stop-color="#768094"/>
+    </linearGradient>
+    <linearGradient id="ox-m-silver-lo" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#969EAF"/>
+      <stop offset="55%" stop-color="#4A5263"/>
+      <stop offset="100%" stop-color="#1E2430"/>
+    </linearGradient>
+    <linearGradient id="ox-m-text" x1="0" y1="180" x2="0" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#D3D8E1"/>
+      <stop offset="100%" stop-color="#8A93A5"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="28" fill="#050609"/>
+  <g transform="translate(244,32) scale(1.18)">
+    <polygon points="16,14 29,14 55,51 47,62" fill="url(#ox-m-silver-hi)"/>
+    <polygon points="29,14 42,14 61.5,42 55,51" fill="url(#ox-m-silver-lo)"/>
+    <polygon points="16,14 21,14 50,56 47,62" fill="#FF174F"/>
+    <polygon points="66.5,86 73,77 99,114 86,114" fill="url(#ox-m-silver-hi)"/>
+    <polygon points="73,77 81,66 112,114 99,114" fill="url(#ox-m-silver-lo)"/>
+    <polygon points="78,70 81,66 112,114 107,114" fill="#FF174F"/>
+    <polygon points="86,14 96.5,14 26.5,114 16,114" fill="url(#ox-m-silver-hi)"/>
+    <polygon points="101.5,14 112,14 42,114 31.5,114" fill="url(#ox-m-silver-lo)"/>
+    <polygon points="96,14 102,14 32,114 26,114" fill="#FF174F"/>
+    <polygon points="64,53 71,64 64,75 57,64" fill="#050609"/>
+    <polygon points="64,56.5 68.5,64 64,71.5 59.5,64" fill="#FF174F"/>
+  </g>
+  <text x="290" y="250" text-anchor="middle" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="64" font-weight="700" letter-spacing="10" fill="url(#ox-m-text)">OBSIDIAN</text>
+  <text x="515" y="250" text-anchor="middle" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="64" font-weight="700" fill="#FF174F">X</text>
+  <rect x="190" y="270" width="260" height="2" fill="#FF174F"/>
+  <text x="320" y="302" text-anchor="middle" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="4.2" fill="#969EAF">BEYOND CONNECTIVITY. BEYOND LIMITS.</text>
+  <text x="320" y="330" text-anchor="middle" font-family="Outfit, 'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="5" fill="#D3D8E1">ANSH APPS</text>
+</svg>

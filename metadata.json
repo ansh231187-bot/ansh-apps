@@ -1,0 +1,6 @@
+{
+  "name": "NETBANK 2.0",
+  "description": "Offline-ready peer-to-peer file and video sharing with encrypted DataBank storage by ANSH APPS.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
